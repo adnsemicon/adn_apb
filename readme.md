@@ -51,8 +51,8 @@
 [`apb/assign.svh`](document/include/apb/assign.md)
 [`apb/typedef.svh`](document/include/apb/typedef.md)
 
-[`pmi/assign.svh`](https://github.com/adnsemicon/adn_common/blob/main/document/include/pmi/assign.md)
-[`pmi/typedef.svh`](https://github.com/adnsemicon/adn_common/blob/main/document/include/pmi/typedef.md)
+[`adn_common_pmi/assign.svh`](https://github.com/adnsemicon/adn_common/blob/main/document/include/adn_common_pmi/assign.md)
+[`adn_common_pmi/typedef.svh`](https://github.com/adnsemicon/adn_common/blob/main/document/include/adn_common_pmi/typedef.md)
 [`vip/adn_common_tb_headers.sv`](https://github.com/adnsemicon/adn_common/blob/main/document/include/vip/adn_common_tb_headers.md)
 
 ---
