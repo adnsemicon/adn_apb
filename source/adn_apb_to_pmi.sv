@@ -17,7 +17,7 @@ Licensed under the MIT License
 See LICENSE file in the project root for full license information
 */
 `include "apb/typedef.svh"
-`include "pmi/typedef.svh"
+`include "adn_common_pmi/typedef.svh"
 
 module adn_apb_to_pmi #(
 
