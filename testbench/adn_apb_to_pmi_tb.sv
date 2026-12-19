@@ -192,17 +192,17 @@ module adn_apb_to_pmi_tb;
           if (pmi_req.maddr === apb_req.paddr &&
               pmi_req.mwe   === apb_req.pwrite &&
               pmi_req.mwdata === apb_req.pwdata) begin
-            note_case(1);
+            `NOTE_CASE(1)
           end else begin
-            note_case(0);
+            `NOTE_CASE(0)
             $display("[%s] [FAIL] PMI Request payload mismatch! [%0t]", test_name, $realtime);
           end
 
           // Check 2: Strobe Mask Rule (Write passes strb, Read forces 0)
           if (apb_req.pwrite ? (pmi_req.mstrb === apb_req.pstrb) : (pmi_req.mstrb === '0)) begin
-            note_case(1);
+            `NOTE_CASE(1)
           end else begin
-            note_case(0);
+            `NOTE_CASE(0)
             $display("[%s] [FAIL] PMI Strobe mapping rule violated! [%0t]", test_name, $realtime);
           end
         end
@@ -210,9 +210,9 @@ module adn_apb_to_pmi_tb;
         // Check 3: Reset Check
         if (!rst_n) begin
           if (pmi_req === '0 && apb_rsp === '0) begin
-            note_case(1);
+            `NOTE_CASE(1)
           end else begin
-            note_case(0);
+            `NOTE_CASE(0)
             $display("[%s] [FAIL] Outputs non-zero during active reset! [%0t]", test_name,
                      $realtime);
           end
@@ -233,9 +233,9 @@ module adn_apb_to_pmi_tb;
     pmi_slave_respond(.gnt_delay(0), .ack_delay(0), .rdata('0), .resp_err(1'b0));
     apb_transfer(32'hA000_1000, 1'b1, 32'hDEAD_BEEF, 4'b1111, rdata, slverr);
 
-    if (slverr === 1'b0) note_case(1);
+    if (slverr === 1'b0) `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       $display("[%s] [FAIL] Unexpected slverr asserted on write! [%0t]", test_name, $realtime);
     end
   endtask
@@ -248,9 +248,9 @@ module adn_apb_to_pmi_tb;
     pmi_slave_respond(.gnt_delay(0), .ack_delay(0), .rdata(32'hCAFE_BABE), .resp_err(1'b0));
     apb_transfer(32'hB000_2000, 1'b0, '0, 4'b0000, rdata, slverr);
 
-    if (rdata === 32'hCAFE_BABE && slverr === 1'b0) note_case(1);
+    if (rdata === 32'hCAFE_BABE && slverr === 1'b0) `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       $display("[%s] [FAIL] Read Data Mismatch! Got: 0x%08x [%0t]", test_name, rdata, $realtime);
     end
   endtask
@@ -272,8 +272,8 @@ module adn_apb_to_pmi_tb;
     pmi_slave_respond(.gnt_delay(0), .ack_delay(3), .rdata(32'h55AA_55AA), .resp_err(1'b0));
     apb_transfer(32'hD000_4000, 1'b0, '0, 4'b0000, rdata, slverr);
 
-    if (rdata === 32'h55AA_55AA) note_case(1);
-    else note_case(0);
+    if (rdata === 32'h55AA_55AA) `NOTE_CASE(1)
+    else `NOTE_CASE(0)
   endtask
 
   task automatic run_tc_err_01();
@@ -284,9 +284,9 @@ module adn_apb_to_pmi_tb;
     pmi_slave_respond(.gnt_delay(1), .ack_delay(1), .rdata('0), .resp_err(1'b1));
     apb_transfer(32'hE000_5000, 1'b1, 32'hBAAD_F00D, 4'b1111, rdata, slverr);
 
-    if (slverr === 1'b1) note_case(1);
+    if (slverr === 1'b1) `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       $display("[%s] [FAIL] Expected pslverr=1 on PMI mresp=1 error! [%0t]", test_name, $realtime);
     end
   endtask
@@ -304,8 +304,8 @@ module adn_apb_to_pmi_tb;
     pmi_slave_respond(.gnt_delay(0), .ack_delay(0), .rdata(32'h3333_4444), .resp_err(1'b0));
     apb_transfer(32'h2000, 1'b0, '0, 4'b0000, rdata, slverr);
 
-    if (rdata === 32'h3333_4444) note_case(1);
-    else note_case(0);
+    if (rdata === 32'h3333_4444) `NOTE_CASE(1)
+    else `NOTE_CASE(0)
   endtask
 
   task automatic run_tc_strb_01();

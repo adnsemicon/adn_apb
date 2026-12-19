@@ -163,7 +163,7 @@ module adn_apb_cdc_tb;
     @(posedge slv_clk);
     slv_rsp.pready <= 0;
 
-    note_case(pass);
+    `NOTE_CASE(pass)
     if (pass) $display("PASS: WRITE propagated correctly at addr %h , data : %h ", addr, data);
     else $display("FAIL: WRITE propagation error at addr %h, data : %h ", addr, data);
 
@@ -234,7 +234,7 @@ module adn_apb_cdc_tb;
       pass = 0;
     end
 
-    note_case(pass);
+    `NOTE_CASE(pass)
     if (pass) $display("PASS: READ propagated correctly at addr %h , data : %h ", addr, data);
     else $display("FAIL: READ propagation error at addr %h , data : %h ", addr, data);
 
@@ -330,7 +330,7 @@ module adn_apb_cdc_tb;
     end
 
     pass = pass && (seen_count == 1);
-    note_case(pass);
+    `NOTE_CASE(pass)
     if (pass) $display("PASS: only 1 write reached the slave, as APB requires");
     else $display("FAIL: %0d writes reached the slave instead of 1", seen_count);
 
