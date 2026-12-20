@@ -369,7 +369,7 @@ module adn_apb_to_pmi_tb;
       end
 
       default: begin
-        $fatal(1, "Unrecognized test_name '%s'", `TEST_NAME);
+        $fatal(1, "Unrecognized `TEST_NAME '%s'", `TEST_NAME);
       end
     endcase
 
