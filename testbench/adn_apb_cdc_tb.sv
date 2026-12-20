@@ -24,6 +24,8 @@ See LICENSE file in the project root for full license information
 
 module adn_apb_cdc_tb;
 
+  `TESTBENCH_SETUP
+
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // IMPORTS
   //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -347,7 +349,7 @@ module adn_apb_cdc_tb;
   initial begin
     apply_reset();
 
-    case (test_name)
+    case (`TEST_NAME)
       "TC_001": begin
         apb_write(32'h0000_1000, 32'hDEAD);
         apply_reset();
@@ -383,7 +385,7 @@ module adn_apb_cdc_tb;
       end
 
       default: begin
-        $display("\033[1;31mError: Unknown test case '%s'\033[0m", test_name);
+        $display("\033[1;31mError: Unknown test case '%s'\033[0m", `TEST_NAME);
       end
 
     endcase
