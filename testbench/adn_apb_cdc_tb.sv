@@ -349,7 +349,7 @@ module adn_apb_cdc_tb;
   initial begin
     apply_reset();
 
-    case (`TEST_NAME)
+    case (`TEST)
       "TC_001": begin
         apb_write(32'h0000_1000, 32'hDEAD);
         apply_reset();
@@ -385,7 +385,7 @@ module adn_apb_cdc_tb;
       end
 
       default: begin
-        $display("\033[1;31mError: Unknown test case '%s'\033[0m", `TEST_NAME);
+        $display("\033[1;31mError: Unknown test case '%s'\033[0m", `TEST);
       end
 
     endcase

@@ -195,7 +195,7 @@ module adn_apb_to_pmi_tb;
             `NOTE_CASE(1)
           end else begin
             `NOTE_CASE(0)
-            $display("[%s] [FAIL] PMI Request payload mismatch! [%0t]", `TEST_NAME, $realtime);
+            $display("[%s] [FAIL] PMI Request payload mismatch! [%0t]", `TEST, $realtime);
           end
 
           // Check 2: Strobe Mask Rule (Write passes strb, Read forces 0)
@@ -203,7 +203,7 @@ module adn_apb_to_pmi_tb;
             `NOTE_CASE(1)
           end else begin
             `NOTE_CASE(0)
-            $display("[%s] [FAIL] PMI Strobe mapping rule violated! [%0t]", `TEST_NAME, $realtime);
+            $display("[%s] [FAIL] PMI Strobe mapping rule violated! [%0t]", `TEST, $realtime);
           end
         end
 
@@ -213,7 +213,7 @@ module adn_apb_to_pmi_tb;
             `NOTE_CASE(1)
           end else begin
             `NOTE_CASE(0)
-            $display("[%s] [FAIL] Outputs non-zero during active reset! [%0t]", `TEST_NAME,
+            $display("[%s] [FAIL] Outputs non-zero during active reset! [%0t]", `TEST,
                      $realtime);
           end
         end
@@ -236,7 +236,7 @@ module adn_apb_to_pmi_tb;
     if (slverr === 1'b0) `NOTE_CASE(1)
     else begin
       `NOTE_CASE(0)
-      $display("[%s] [FAIL] Unexpected slverr asserted on write! [%0t]", `TEST_NAME, $realtime);
+      $display("[%s] [FAIL] Unexpected slverr asserted on write! [%0t]", `TEST, $realtime);
     end
   endtask
 
@@ -251,7 +251,7 @@ module adn_apb_to_pmi_tb;
     if (rdata === 32'hCAFE_BABE && slverr === 1'b0) `NOTE_CASE(1)
     else begin
       `NOTE_CASE(0)
-      $display("[%s] [FAIL] Read Data Mismatch! Got: 0x%08x [%0t]", `TEST_NAME, rdata, $realtime);
+      $display("[%s] [FAIL] Read Data Mismatch! Got: 0x%08x [%0t]", `TEST, rdata, $realtime);
     end
   endtask
 
@@ -287,7 +287,7 @@ module adn_apb_to_pmi_tb;
     if (slverr === 1'b1) `NOTE_CASE(1)
     else begin
       `NOTE_CASE(0)
-      $display("[%s] [FAIL] Expected pslverr=1 on PMI mresp=1 error! [%0t]", `TEST_NAME, $realtime);
+      $display("[%s] [FAIL] Expected pslverr=1 on PMI mresp=1 error! [%0t]", `TEST, $realtime);
     end
   endtask
 
@@ -348,7 +348,7 @@ module adn_apb_to_pmi_tb;
     start_checking();
 
     // Execute requested test scenario
-    case (`TEST_NAME)
+    case (`TEST)
       "TC_RST_01":  run_tc_rst_01();
       "TC_WR_01":   run_tc_wr_01();
       "TC_RD_01":   run_tc_rd_01();
@@ -369,7 +369,7 @@ module adn_apb_to_pmi_tb;
       end
 
       default: begin
-        $fatal(1, "Unrecognized `TEST_NAME '%s'", `TEST_NAME);
+        $fatal(1, "Unrecognized `TEST '%s'", `TEST);
       end
     endcase
 
